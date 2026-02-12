@@ -1,0 +1,65 @@
+{
+  "ollama": {
+    "api_url": "http://localhost:11434",
+    "model": "qwen2.5:14b",
+    "temperature": 0.3,
+    "timeout": 30
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "log_level": "info"
+  },
+  "security": {
+    "max_command_length": 500,
+    "command_timeout": 30,
+    "dangerous_commands": [
+      "format",
+      "diskpart",
+      "cipher",
+      "cipher /w",
+      "del /s /q",
+      "rd /s /q",
+      "taskkill /f",
+      "reg delete",
+      "bcdedit",
+      "bootrec",
+      "chkdsk /f",
+      "sfc /scannow"
+    ]
+  },
+  "features": {
+    "file_operations": true,
+    "folder_operations": true,
+    "system_info": true,
+    "cleanup_temp": true,
+    "history_size": 50,
+    "enable_websocket": true
+  },
+  "language": {
+    "default": "en",
+    "supported": [
+      "en",
+      "fa",
+      "fr",
+      "de",
+      "es",
+      "it",
+      "pt",
+      "ru",
+      "zh",
+      "ja",
+      "ko"
+    ]
+  },
+  "paths": {
+    "temp_directory": "C:\\Users\\{username}\\AppData\\Local\\Temp",
+    "log_file": "command_assistant.log",
+    "history_file": "command_history.json"
+  },
+  "performance": {
+    "cache_system_info": true,
+    "cache_duration": 300,
+    "max_search_results": 100
+  }
+}

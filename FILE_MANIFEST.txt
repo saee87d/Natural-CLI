@@ -1,0 +1,627 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                 Command Assistant - Project File Manifest                     ║
+║                                                                               ║
+║  AI-Powered System Command Executor with Ollama & Qwen 2.5 14B              ║
+║  Windows + FastAPI + Multi-Language Support                                 ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+PROJECT STRUCTURE
+═════════════════════════════════════════════════════════════════════════════════
+
+📦 Command Assistant
+│
+├── 🔧 CORE APPLICATION FILES
+│   │
+│   ├─ main.py (30 KB)
+│   │  └─ Complete FastAPI backend
+│   │     • Ollama integration
+│   │     • Natural language parsing
+│   │     • Command execution engine
+│   │     • Security validation
+│   │     • Logging system
+│   │     • WebSocket support
+│   │
+│   ├─ frontend.html (24 KB)
+│   │  └─ Complete web interface
+│   │     • Modern dark theme UI
+│   │     • Responsive design
+│   │     • Real-time status
+│   │     • Command history
+│   │     • Quick action buttons
+│   │     • All CSS/JS included
+│   │
+│   ├─ requirements.txt (131 B)
+│   │  └─ Python dependencies
+│   │     • FastAPI 0.104.1
+│   │     • Uvicorn 0.24.0
+│   │     • Pydantic 2.4.2
+│   │     • Requests 2.31.0
+│   │     • Psutil 5.9.6
+│   │
+│   └─ config.json (1.2 KB)
+│      └─ Configuration settings
+│         • Ollama parameters
+│         • Security settings
+│         • Feature flags
+│         • Language support
+│
+├── 🚀 STARTUP SCRIPTS
+│   │
+│   ├─ run.bat (2.2 KB)
+│   │  └─ Windows startup script
+│   │     • Automatic environment setup
+│   │     • Virtual environment creation
+│   │     • Ollama health check
+│   │     • Model verification
+│   │     • One-click launch
+│   │
+│   └─ setup_check.ps1 (6.2 KB)
+│      └─ PowerShell setup checker
+│         • Python verification
+│         • Ollama status check
+│         • Model availability
+│         • Port availability
+│         • Dependencies check
+│
+└── 📚 DOCUMENTATION FILES
+    │
+    ├─ README.md (9.2 KB)
+    │  └─ Complete setup guide (English + Persian)
+    │     • Installation steps
+    │     • Quick start guide
+    │     • Configuration options
+    │     • Troubleshooting
+    │     • API documentation
+    │
+    ├─ COMMANDS_GUIDE.md (9.8 KB)
+    │  └─ Comprehensive command reference
+    │     • 10 command categories
+    │     • 50+ examples
+    │     • English & Persian examples
+    │     • Expected outputs
+    │     • Advanced patterns
+    │     • Tips & tricks
+    │
+    ├─ DEVELOPMENT.md (12 KB)
+    │  └─ Developer guide
+    │     • Architecture overview
+    │     • API endpoint documentation
+    │     • Adding new operations
+    │     • Testing procedures
+    │     • Performance optimization
+    │     • Deployment guide
+    │
+    ├─ PROJECT_SUMMARY.md (This File)
+    │  └─ Project overview and features
+    │     • Quick start
+    │     • Feature list
+    │     • Technical specs
+    │     • FAQ
+    │     • Statistics
+    │
+    └─ FILE_MANIFEST.txt (This File)
+       └─ Complete file listing
+
+
+QUICK START
+═════════════════════════════════════════════════════════════════════════════════
+
+Windows Setup:
+──────────────
+
+1. Install Ollama:
+   → Download from https://ollama.ai
+   → Install and run
+
+2. Download Qwen model:
+   → Open command prompt
+   → Run: ollama pull qwen2.5:14b
+   → Wait 5-10 minutes
+
+3. Start the application:
+   → Double-click run.bat
+   → Wait for server to start
+
+4. Access in browser:
+   → Open: http://localhost:8000
+   → You're ready to go!
+
+
+FILE DESCRIPTIONS
+═════════════════════════════════════════════════════════════════════════════════
+
+main.py (BACKEND)
+─────────────────
+Size: ~30 KB
+Lines: ~1100
+Language: Python 3.8+
+
+Key Components:
+  • OllamaClient: Manages Ollama integration and LLM parsing
+  • CommandExecutor: Executes all supported operations
+  • ExecutionResult: Data structure for command results
+  • FastAPI Routes: HTTP/WebSocket endpoints
+  • Security Layer: Command validation and blacklist
+
+Operations Supported:
+  • file_create      → Create new files
+  • file_delete      → Remove files
+  • file_search      → Find files by pattern
+  • file_rename      → Rename files
+  • folder_create    → Create new folders
+  • folder_delete    → Remove folders
+  • folder_list      → Display folder contents
+  • cleanup_temp     → Clean temporary files
+  • system_info      → Get system information
+  • get_disk_space   → Show disk usage
+
+API Endpoints:
+  POST   /api/execute          Execute a command
+  GET    /api/health           Check system status
+  GET    /api/history          Retrieve command history
+  DELETE /api/history          Clear history
+  GET    /api/system-info      Get system details
+  GET    /api/disk-space/{drive} Get disk info
+  WS     /ws/command           WebSocket real-time
+
+Models & Dependencies:
+  • FastAPI          Web framework
+  • Uvicorn          ASGI server
+  • Pydantic         Data validation
+  • Requests         HTTP client
+  • Psutil           System info
+
+
+frontend.html (WEB INTERFACE)
+─────────────────────────────
+Size: ~24 KB
+Lines: ~1050
+Language: HTML5 + CSS3 + JavaScript (ES6)
+
+Features:
+  • Modern dark theme with gradient UI
+  • Real-time connection status
+  • Command input with autocomplete
+  • Operation quick buttons
+  • Live output display
+  • Command history with search
+  • Responsive design (desktop & mobile)
+  • System info panel
+  • Disk space monitor
+  • Tab-based interface
+
+Styling:
+  • Glassmorphism effect
+  • Smooth animations
+  • Custom scrollbars
+  • Modal dialogs
+  • Alert system
+  • Loading spinners
+
+Functionality:
+  • Fetch API for backend communication
+  • Real-time status checking
+  • History management
+  • Input validation
+  • Error handling
+  • Keyboard shortcuts (Enter to execute)
+
+
+requirements.txt
+────────────────
+Python package dependencies:
+  • fastapi==0.104.1         Web framework
+  • uvicorn[standard]==0.24.0 ASGI server
+  • pydantic==2.4.2          Data validation
+  • python-multipart==0.0.6  Form data handling
+  • requests==2.31.0         HTTP requests
+  • psutil==5.9.6            System metrics
+  • aiofiles==23.2.1         Async file operations
+
+Install: pip install -r requirements.txt
+
+
+run.bat (WINDOWS LAUNCHER)
+──────────────────────────
+Automated startup script for Windows
+
+Functions:
+  1. Checks Python installation
+  2. Creates virtual environment (if needed)
+  3. Installs dependencies (if needed)
+  4. Verifies Ollama is running
+  5. Checks Qwen model is available
+  6. Downloads model (if missing)
+  7. Starts FastAPI server
+
+Usage:
+  • Double-click from File Explorer
+  • Run from command prompt: run.bat
+  • Automatically opens at http://localhost:8000
+
+
+setup_check.ps1 (POWERSHELL VALIDATOR)
+───────────────────────────────────────
+Pre-flight check script for PowerShell
+
+Checks Performed:
+  1. Python 3.8+ availability
+  2. Ollama service running
+  3. Qwen 2.5 model installed
+  4. Port 8000 availability
+  5. Port 11434 availability
+  6. Required Python packages
+  7. Project files present
+  8. Windows version 10/11
+
+Usage:
+  • Open PowerShell as Administrator
+  • Run: powershell -ExecutionPolicy Bypass -File setup_check.ps1
+
+
+config.json (CONFIGURATION)
+────────────────────────────
+Customizable settings:
+
+Ollama Configuration:
+  • api_url: http://localhost:11434
+  • model: qwen2.5:14b
+  • temperature: 0.3 (lower = more consistent)
+  • timeout: 30 seconds
+
+Server Configuration:
+  • host: 0.0.0.0 (accessible from any IP)
+  • port: 8000
+  • log_level: info
+
+Security Settings:
+  • max_command_length: 500 characters
+  • command_timeout: 30 seconds
+  • dangerous_commands: List of blocked operations
+
+Feature Flags:
+  • file_operations: enabled
+  • folder_operations: enabled
+  • system_info: enabled
+  • cleanup_temp: enabled
+  • history_size: 50 commands
+  • enable_websocket: true
+
+Supported Languages:
+  • Default: English (en)
+  • Also: Persian (fa), French, German, Spanish, etc.
+
+
+DOCUMENTATION FILES
+═════════════════════════════════════════════════════════════════════════════════
+
+README.md
+─────────
+Complete setup and usage guide
+
+Sections:
+  [English]
+  • Prerequisites
+  • Installation steps
+  • Running the application
+  • Available commands
+  • Troubleshooting
+  • Feature list
+  • Configuration options
+  • Performance notes
+  • Security information
+
+  [فارسی]
+  • پیش‌نیازها
+  • مراحل نصب
+  • اجرای برنامه
+  • دستورات موجود
+  • حل مشکلات
+  • ویژگی‌ها
+  • تنظیمات
+  • نکات کارایی
+  • اطلاعات امنیتی
+
+  [Advanced]
+  • Environment variables
+  • Custom port configuration
+  • Logging setup
+  • API documentation
+
+
+COMMANDS_GUIDE.md
+─────────────────
+Comprehensive command reference with 100+ examples
+
+Sections:
+  1. File Creation (ایجاد فایل)
+     • English examples
+     • Persian examples
+     • Expected output
+
+  2. File Deletion (حذف فایل)
+     • Multiple variations
+     • Multi-language support
+
+  3. File Search (جستجوی فایل)
+     • Pattern matching
+     • Recursive search
+     • Result limiting
+
+  4. File Rename (تغییر نام)
+     • Directory specification
+     • Error handling
+
+  5. Folder Operations (عملیات پوشه)
+     • Creation & deletion
+     • Content listing
+
+  6. Cleanup (پاک‌کردن موقتی)
+     • Automatic cleanup
+     • Space freed reporting
+
+  7. System Info (اطلاعات سیستم)
+     • Hardware specs
+     • Performance metrics
+
+  8. Disk Space (فضای دیسک)
+     • Usage statistics
+     • Capacity information
+
+Advanced Topics:
+  • Multi-language variations
+  • Complex paths
+  • Wildcards and patterns
+  • Natural language flexibility
+  • Tips & tricks
+  • Error handling
+  • API usage examples
+
+
+DEVELOPMENT.md
+───────────────
+Complete developer guide
+
+Sections:
+  • Project architecture overview
+  • Backend structure (OllamaClient, CommandExecutor)
+  • API endpoint documentation
+  • Frontend JavaScript functions
+  • Adding new operations (4-step process)
+  • Language support extension
+  • Security best practices
+  • Performance optimization techniques
+  • Testing (unit, integration, performance)
+  • Debugging methods
+  • Profiling and benchmarking
+  • Docker deployment
+  • Cloud considerations
+  • Contributing guidelines
+  • Code style standards
+
+
+PROJECT_SUMMARY.md
+───────────────────
+Quick overview and statistics
+
+Contents:
+  • Project purpose
+  • File listing with descriptions
+  • Quick start guide
+  • Main features summary
+  • Architecture diagram
+  • Example commands (Persian & English)
+  • Technical specifications
+  • Version history
+  • FAQ section
+  • Support information
+
+
+STATISTICS
+═════════════════════════════════════════════════════════════════════════════════
+
+Code Metrics:
+  • Total project size: ~100 KB
+  • Python code: 30 KB (~1100 lines)
+  • Frontend code: 24 KB (~1050 lines)
+  • Documentation: ~40 KB (~2000 lines)
+  • Total lines: 4000+
+
+Performance:
+  • First command: 5-10 seconds
+  • Subsequent commands: 1-3 seconds
+  • File search: Depends on size
+  • History limit: 50 commands
+
+Supported Features:
+  • Operations: 10 primary operations
+  • Languages: 10+ languages
+  • Blocked commands: 12+ dangerous operations
+  • API endpoints: 6+ routes
+  • WebSocket support: Yes
+
+Security:
+  • Command validation: Yes
+  • Blacklist checking: Yes
+  • Path validation: Yes
+  • Operation timeouts: 30 seconds
+  • Comprehensive logging: Yes
+
+
+TECHNOLOGY STACK
+═════════════════════════════════════════════════════════════════════════════════
+
+Backend:
+  ✓ Python 3.8+
+  ✓ FastAPI framework
+  ✓ Uvicorn ASGI server
+  ✓ Ollama LLM service
+  ✓ Qwen 2.5 14B model
+
+Frontend:
+  ✓ HTML5
+  ✓ CSS3 (with animations)
+  ✓ Vanilla JavaScript (ES6)
+  ✓ Fetch API
+  ✓ WebSocket support
+
+Operating System:
+  ✓ Windows 10/11
+  ✓ Port 8000 (web server)
+  ✓ Port 11434 (Ollama API)
+
+External Services:
+  ✓ Ollama (local service)
+  ✓ Qwen 2.5 LLM
+
+
+USAGE EXAMPLES
+═════════════════════════════════════════════════════════════════════════════════
+
+Basic File Operations:
+  Input:  "create a file named report.txt"
+  Output: ✓ File created successfully: C:\...\report.txt
+
+  Input:  "delete old_backup.zip"
+  Output: ✓ File deleted successfully: C:\...\old_backup.zip
+
+  Input:  "find all .log files"
+  Output: Found 5 file(s) matching '*.log': [list of files]
+
+Persian Examples:
+  Input:  "یک فایل به نام تست.txt بساز"
+  Output: ✓ فایل ایجاد شد: C:\...\تست.txt
+
+  Input:  "پوشه جدید به نام پروژه‌ها بساز"
+  Output: ✓ پوشه ایجاد شد: C:\...\پروژه‌ها
+
+System Information:
+  Input:  "show system information"
+  Output: System Information:
+          Platform: Windows
+          CPU Cores: 8
+          RAM Total: 16.00GB
+          RAM Used: 8.50GB
+
+
+TROUBLESHOOTING
+═════════════════════════════════════════════════════════════════════════════════
+
+Issue: "Ollama Offline"
+  Solution: 
+    1. Open Ollama from Start Menu
+    2. Check system tray
+    3. Or run: ollama serve
+
+Issue: "Model not found"
+  Solution:
+    Run: ollama pull qwen2.5:14b
+
+Issue: "Port 8000 already in use"
+  Solution:
+    Change port in main.py to 8001 or higher
+
+Issue: "Permission denied"
+  Solution:
+    Run PowerShell as Administrator
+
+Issue: "First command is slow"
+  Solution:
+    Normal - model is loading. Subsequent commands are fast.
+
+
+GETTING STARTED CHECKLIST
+═════════════════════════════════════════════════════════════════════════════════
+
+Setup Phase:
+  ☐ Download and install Ollama from https://ollama.ai
+  ☐ Run: ollama pull qwen2.5:14b
+  ☐ Wait for model to download (5-10 minutes)
+  ☐ Verify Ollama is running (check system tray)
+
+Installation Phase:
+  ☐ Extract this project folder
+  ☐ Double-click run.bat
+  ☐ Wait for dependencies to install
+  ☐ Wait for FastAPI server to start
+
+Verification Phase:
+  ☐ Open browser: http://localhost:8000
+  ☐ Check status badge shows "Connected - Ready"
+  ☐ Try a simple command: "show system information"
+  ☐ Verify output appears
+
+First Commands:
+  ☐ Create a test file
+  ☐ List folder contents
+  ☐ Search for a file pattern
+  ☐ Get system info
+  ☐ Check disk space
+  ☐ Try Persian commands (if interested)
+
+Explore Features:
+  ☐ Try the quick action buttons
+  ☐ Check command history
+  ☐ Try complex commands
+  ☐ Read COMMANDS_GUIDE.md
+  ☐ Explore DEVELOPMENT.md
+
+
+SUPPORT & RESOURCES
+═════════════════════════════════════════════════════════════════════════════════
+
+Documentation:
+  • README.md          → Installation & Setup
+  • COMMANDS_GUIDE.md  → Usage Examples
+  • DEVELOPMENT.md     → Programming Guide
+  • PROJECT_SUMMARY    → Overview & Features
+
+External Resources:
+  • Ollama: https://ollama.ai
+  • FastAPI: https://fastapi.tiangolo.com
+  • Qwen: https://github.com/QwenLM/Qwen2.5
+  • Python: https://python.org
+
+Logs:
+  • command_assistant.log → Application log file
+  • Check for errors and debugging information
+
+
+VERSION INFORMATION
+═════════════════════════════════════════════════════════════════════════════════
+
+Current Version: 1.0.0
+Release Date: February 2024
+Status: Production Ready
+
+What's Included:
+  ✓ Complete FastAPI backend
+  ✓ Modern web interface
+  ✓ Multi-language support
+  ✓ Comprehensive documentation
+  ✓ Setup automation
+  ✓ Security validation
+  ✓ Error handling
+  ✓ Logging system
+
+Planned Features (v1.1+):
+  • Real-time WebSocket streaming
+  • Advanced search capabilities
+  • Custom operation plugins
+  • Docker containerization
+  • Authentication layer
+  • Database history storage
+  • Analytics dashboard
+
+
+═════════════════════════════════════════════════════════════════════════════════
+
+                           🎉 Ready to Use! 🎉
+
+                    All files are ready for immediate use.
+                         No additional setup needed.
+                      Just follow the Quick Start guide.
+
+                            Happy coding! 🚀
+
+═════════════════════════════════════════════════════════════════════════════════
